@@ -214,7 +214,7 @@ table.tbl td.lv{font-weight:700;color:var(--ink)}
 .chart{display:flex;align-items:flex-end;gap:10px;height:230px;padding:20px 6px 0}
 .col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%}
 .barw{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
-.bar{width:64%;border-radius:6px 6px 0 0;position:relative;display:flex;align-items:flex-start;justify-content:center;transform-origin:bottom;transform:scaleY(1);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .3s}
+.bar{width:64%;border-radius:6px 6px 0 0;position:relative;display:flex;align-items:flex-start;justify-content:center;transform-origin:bottom;transition:filter .3s}
 .bar:hover{filter:brightness(1.06)}
 .bar .bl{font-size:10.5px;color:#fff;font-weight:700;margin-top:6px}
 .bar.高{background:linear-gradient(180deg,#e2622b,#c94f1a)}
@@ -224,7 +224,20 @@ table.tbl td.lv{font-weight:700;color:var(--ink)}
 .col .ml{font-size:10.5px;color:#7c8494;margin-top:8px}
 .legend{display:flex;gap:16px;font-size:12px;color:#7c8494;margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
-.sec:not(.in) .bar{transform:scaleY(0)}
+/* 默认（含脚本未运行的情况）柱子始终可见，仅在进入视口时做一次生长动画 */
+@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.sec.in .bar{animation:barGrow .85s cubic-bezier(.2,.85,.25,1) both}
+.sec.in .col:nth-child(2) .bar{animation-delay:.04s}
+.sec.in .col:nth-child(3) .bar{animation-delay:.08s}
+.sec.in .col:nth-child(4) .bar{animation-delay:.12s}
+.sec.in .col:nth-child(5) .bar{animation-delay:.16s}
+.sec.in .col:nth-child(6) .bar{animation-delay:.20s}
+.sec.in .col:nth-child(7) .bar{animation-delay:.24s}
+.sec.in .col:nth-child(8) .bar{animation-delay:.28s}
+.sec.in .col:nth-child(9) .bar{animation-delay:.32s}
+.sec.in .col:nth-child(10) .bar{animation-delay:.36s}
+.sec.in .col:nth-child(11) .bar{animation-delay:.40s}
+.sec.in .col:nth-child(12) .bar{animation-delay:.44s}
 
 /* ------------------------- 环形 & 条形分布图 ------------------------- */
 .dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
@@ -398,14 +411,13 @@ ul.doc b{color:var(--ink);font-weight:700}
   body{background:#fff}
   .hero{background:#1a2030!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .rv{opacity:1!important;translate:none!important}
-  .sec:not(.in) .bar{transform:none}
   .sec{break-inside:avoid;page-break-inside:avoid}
   .pc{break-inside:avoid}
+  .bar{animation:none!important}
   .tabs-ready .tabpanel{display:block!important}
 }
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;translate:none}
-  .sec:not(.in) .bar{transform:none}
 }

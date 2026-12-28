@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  document.documentElement.classList.add('js');
+
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,7 +18,7 @@
 
   /* ---------- 2. 目录高亮（滚动监听） ---------- */
   var links = $$('.navlinks a, .drawer a');
-  var secs = $$('main .sec');
+  var secs = $$('.sec');
   function setActive(id) {
     links.forEach(function (a) {
       a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
